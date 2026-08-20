@@ -49,8 +49,8 @@ public partial class WebImage : UserControl
         if (result.Bitmap is not null)
         {
             ImageDisplay.Source = result.Bitmap;
-            Console.WriteLine(
-                $"Image size {result.Bitmap.Size} Image Display size {ImageDisplay.Bounds} x {ImageDisplay.Height}");
+            // Console.WriteLine(
+            //     $"Image size {result.Bitmap.Size} Image Display size {ImageDisplay.Bounds} x {ImageDisplay.Height}");
         }
     }
 
