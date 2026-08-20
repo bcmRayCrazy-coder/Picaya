@@ -1,0 +1,17 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:picaya="clr-namespace:Picaya"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Picaya.MainWindow"
+        Title="Picaya">
+    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="16">
+        <picaya:WebImage Name="MyWebImage" Margin="16" />
+        <Grid ColumnDefinitions="*,Auto,Auto,Auto,*" RowDefinitions="Auto" ColumnSpacing="16">
+            <Button Click="RandomImage" Grid.Row="0" Grid.Column="1">Random</Button>
+            <Button Grid.Row="0" Grid.Column="2">Quick Save</Button>
+            <Button Grid.Row="0" Grid.Column="3">Save</Button>
+        </Grid>
+    </StackPanel>
+</Window>
