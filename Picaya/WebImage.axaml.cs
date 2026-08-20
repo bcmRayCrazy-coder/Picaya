@@ -24,6 +24,13 @@ public partial class WebImage : UserControl
         // }
     }
 
+    public void SetError(string error)
+    {
+        var vm = DataContext as WebImageViewModel;
+        if (vm is null) return;
+        vm.ImageError = error;
+    }
+
     public async Task LoadImage(Uri url)
     {
         var vm = DataContext as WebImageViewModel;
