@@ -14,7 +14,7 @@ public partial class MainWindow : Window
 
     private void RandomImage(object? sender, RoutedEventArgs e)
     {
-        Console.WriteLine("Random Image");
+        Console.WriteLine("Fetch random Image");
         _ = MyWebImage.LoadImage(
             new Uri("https://t.alcy.cc/pc"));
     }

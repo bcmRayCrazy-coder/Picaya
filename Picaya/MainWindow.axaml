@@ -6,12 +6,17 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="Picaya.MainWindow"
         Title="Picaya">
-    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="16">
-        <picaya:WebImage Name="MyWebImage" Margin="16" />
-        <Grid ColumnDefinitions="*,Auto,Auto,Auto,*" RowDefinitions="Auto" ColumnSpacing="16">
-            <Button Click="RandomImage" Grid.Row="0" Grid.Column="1">Random</Button>
-            <Button Grid.Row="0" Grid.Column="2">Quick Save</Button>
-            <Button Grid.Row="0" Grid.Column="3">Save</Button>
-        </Grid>
-    </StackPanel>
+    <Grid>
+        <picaya:WebImage Name="MyWebImage" Margin="16" ZIndex="0" />
+        <Panel ZIndex="1">
+            <Border VerticalAlignment="Bottom" Margin="24" Padding="16" Background="#6c000000" CornerRadius="16">
+                <Grid ColumnDefinitions="*,Auto,Auto,Auto,*" RowDefinitions="Auto"
+                      ColumnSpacing="16">
+                    <Button Click="RandomImage" Grid.Row="0" Grid.Column="1">Random</Button>
+                    <Button Grid.Row="0" Grid.Column="2">Quick Save</Button>
+                    <Button Grid.Row="0" Grid.Column="3">Save</Button>
+                </Grid>
+            </Border>
+        </Panel>
+    </Grid>
 </Window>
