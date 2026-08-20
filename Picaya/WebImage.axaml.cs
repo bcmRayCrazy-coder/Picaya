@@ -17,11 +17,11 @@ public partial class WebImage : UserControl
         InitializeComponent();
         DataContext = new WebImageViewModel();
 
-        // if (Design.IsDesignMode)
-        // {
-        //     _ =
-        //         LoadImage(new Uri("http://127.0.0.1:2017/static/img/logo2.ee4eeb96.png"));
-        // }
+        if (Design.IsDesignMode)
+        {
+            _ =
+                LoadImage(new Uri("https://t.alcy.cc/pc"));
+        }
     }
 
     public void SetError(string error)
@@ -49,6 +49,8 @@ public partial class WebImage : UserControl
         if (result.Bitmap is not null)
         {
             ImageDisplay.Source = result.Bitmap;
+            Console.WriteLine(
+                $"Image size {result.Bitmap.Size} Image Display size {ImageDisplay.Bounds} x {ImageDisplay.Height}");
         }
     }
 
@@ -67,10 +69,8 @@ public partial class WebImage : UserControl
             using var httpClient = new HttpClient();
             try
             {
-                Console.WriteLine("Sending Request");
                 var response = await httpClient.GetAsync(url);
                 response.EnsureSuccessStatusCode();
-                Console.WriteLine("Read data");
                 var data = await response.Content.ReadAsByteArrayAsync();
                 return new Response(new Bitmap(new MemoryStream(data)), null);
             }

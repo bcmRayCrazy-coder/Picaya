@@ -11,9 +11,10 @@
     <!-- </Design.DataContext> -->
 
     <Grid>
-        <Image
-            ZIndex="1"
-            Name="ImageDisplay" />
+        <Border Name="ImageWarp" CornerRadius="16" ClipToBounds="True" VerticalAlignment="Center"
+                HorizontalAlignment="Center">
+            <Image Name="ImageDisplay" />
+        </Border>
 
         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" ZIndex="2">
             <Border Background="Crimson" Padding="24" CornerRadius="12">
