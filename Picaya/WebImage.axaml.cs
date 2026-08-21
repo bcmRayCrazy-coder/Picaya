@@ -17,11 +17,11 @@ public partial class WebImage : UserControl
         InitializeComponent();
         DataContext = new WebImageViewModel();
 
-        if (Design.IsDesignMode)
-        {
-            _ =
-                LoadImage(new Uri("https://t.alcy.cc/pc"));
-        }
+        // if (Design.IsDesignMode)
+        // {
+        //     _ =
+        //         LoadImage(new Uri("https://t.alcy.cc/pc"));
+        // }
     }
 
     public void SetError(string error)
