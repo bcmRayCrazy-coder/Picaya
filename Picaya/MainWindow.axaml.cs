@@ -13,7 +13,10 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        RandomImage();
+        if (!Design.IsDesignMode)
+        {
+            RandomImage();
+        }
     }
 
     private void OnRandomBtnClicked(object? sender, RoutedEventArgs e)

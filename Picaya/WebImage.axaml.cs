@@ -14,14 +14,8 @@ public partial class WebImage : UserControl
 {
     public WebImage()
     {
-        InitializeComponent();
         DataContext = new WebImageViewModel();
-
-        // if (Design.IsDesignMode)
-        // {
-        //     _ =
-        //         LoadImage(new Uri("https://t.alcy.cc/pc"));
-        // }
+        InitializeComponent();
     }
 
     public void SetError(string error)
@@ -40,7 +34,7 @@ public partial class WebImage : UserControl
 
         var result = await ImageHelper.LoadFromUrl(url);
         vm.IsLoading = false;
-        vm.ImageError = "";
+        vm.ImageError = "You just failed";
         if (result.Error is not null)
         {
             vm.ImageError = result.Error.Message;

@@ -3,12 +3,16 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="clr-namespace:Picaya.models"
+             xmlns:material="clr-namespace:Material.Styles.Controls;assembly=Material.Styles"
+             xmlns:dialog="clr-namespace:DialogHostAvalonia;assembly=DialogHost.Avalonia"
+             xmlns:icons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Picaya.WebImage"
              x:DataType="vm:WebImageViewModel">
-    <!-- <Design.DataContext> -->
-    <!--     <vm:WebImageViewModel IsLoading="False" ImageError="Oops, Some errors occured" /> -->
-    <!-- </Design.DataContext> -->
+
+    <Design.DataContext>
+        <vm:WebImageViewModel IsLoading="False" ImageError="Oops, Some errors occured!" />
+    </Design.DataContext>
 
     <Grid>
         <Border Name="ImageWarp" CornerRadius="16" ClipToBounds="True" VerticalAlignment="Center"
@@ -16,26 +20,37 @@
             <Image Name="ImageDisplay" />
         </Border>
 
-        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" ZIndex="2">
-            <Border Background="Crimson" Padding="24" CornerRadius="12">
-                <Border.IsVisible>
-                    <MultiBinding Converter="{x:Static BoolConverters.And}">
-                        <Binding Path="!IsLoading" />
-                        <Binding Path="ImageError" Converter="{x:Static StringConverters.IsNotNullOrEmpty}" />
-                    </MultiBinding>
-                </Border.IsVisible>
-                <StackPanel Spacing="4">
-                    <TextBlock FontWeight="Bold" Foreground="White">Error loading image:</TextBlock>
-                    <TextBlock Name="TextViewName" Foreground="White" Text="{Binding ImageError}" />
+        <dialog:DialogHost ZIndex="1" Background="Crimson">
+            <dialog:DialogHost.DialogContent>
+                <StackPanel Spacing="4" Margin="6">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <icons:MaterialIcon Kind="Error" />
+                        <TextBlock FontWeight="Bold" Foreground="White">Error loading image</TextBlock>
+                    </StackPanel>
+                    <TextBlock Foreground="White" Text="{Binding ImageError}" />
                 </StackPanel>
-            </Border>
+            </dialog:DialogHost.DialogContent>
+            <dialog:DialogHost.IsOpen>
+                <MultiBinding Converter="{x:Static BoolConverters.And}">
+                    <Binding Path="!IsLoading" />
+                    <Binding Path="ImageError" Converter="{x:Static StringConverters.IsNotNullOrEmpty}" />
+                </MultiBinding>
+            </dialog:DialogHost.IsOpen>
+        </dialog:DialogHost>
 
-            <Border IsVisible="{Binding IsLoading}" Background="DodgerBlue" Padding="16, 12"
-                    CornerRadius="8">
-                <TextBlock Name="LoadingTip">
-                    Loading Image
-                </TextBlock>
-            </Border>
-        </StackPanel>
+        <dialog:DialogHost
+            ZIndex="1" Background="#1E88E5">
+            <dialog:DialogHost.DialogContent>
+                <StackPanel Margin="6" Spacing="8">
+                    <TextBlock>
+                        Loading Image
+                    </TextBlock>
+                    <ProgressBar IsIndeterminate="True" Foreground="#1976D2" Background="#42A5F5"></ProgressBar>
+                </StackPanel>
+            </dialog:DialogHost.DialogContent>
+            <dialog:DialogHost.IsOpen>
+                <Binding Path="IsLoading" />
+            </dialog:DialogHost.IsOpen>
+        </dialog:DialogHost>
     </Grid>
 </UserControl>

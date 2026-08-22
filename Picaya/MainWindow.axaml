@@ -12,32 +12,36 @@
         <picaya:WebImage Name="MyWebImage" Margin="16" ZIndex="0" />
         <Panel ZIndex="1">
             <material:Card VerticalAlignment="Bottom" Margin="16,0" Padding="24" CornerRadius="12,12,0,0" Opacity="0.9">
-                <Grid ColumnDefinitions="*,Auto,Auto,Auto,*,Auto" RowDefinitions="Auto"
-                      ColumnSpacing="16">
-                    <Button Click="OnRandomBtnClicked" Grid.Row="0" Grid.Column="1">
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6">
-                            <icon:MaterialIcon Width="16" Height="16" Kind="ShuffleVariant" />
-                            <TextBlock>Random</TextBlock>
-                        </StackPanel>
-                    </Button>
-                    <Button Click="OnQuickSaveClicked" Grid.Row="0" Grid.Column="2">
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6">
-                            <icon:MaterialIcon Width="16" Height="16" Kind="ContentSave" />
-                            <TextBlock>Quick Save</TextBlock>
-                        </StackPanel>
-                    </Button>
-                    <Button Grid.Row="0" Grid.Column="3">
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6">
-                            <icon:MaterialIcon Width="16" Height="16" Kind="ContentSaveMove" />
-                            <TextBlock>Save</TextBlock>
-                        </StackPanel>
-                    </Button>
-                    <Button Grid.Column="5" Grid.Row="0" Background="#00000000">
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6">
-                            <icon:MaterialIcon Width="16" Height="16" Kind="Settings" />
-                            <TextBlock>Settings</TextBlock>
-                        </StackPanel>
-                    </Button>
+                <Grid>
+                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Spacing="8">
+                        <Button Click="OnRandomBtnClicked">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6">
+                                <icon:MaterialIcon Width="16" Height="16" Kind="ShuffleVariant" />
+                                <TextBlock>Random</TextBlock>
+                            </StackPanel>
+                        </Button>
+                        <Button Click="OnQuickSaveClicked">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6">
+                                <icon:MaterialIcon Width="16" Height="16" Kind="ContentSave" />
+                                <TextBlock>Quick Save</TextBlock>
+                            </StackPanel>
+                        </Button>
+                        <Button>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6">
+                                <icon:MaterialIcon Width="16" Height="16" Kind="ContentSaveMove" />
+                                <TextBlock>Save</TextBlock>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                    
+                    <StackPanel HorizontalAlignment="Right">
+                        <Button Background="#00000000">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6">
+                                <icon:MaterialIcon Width="16" Height="16" Kind="Settings" />
+                                <TextBlock>Settings</TextBlock>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
                 </Grid>
             </material:Card>
         </Panel>
