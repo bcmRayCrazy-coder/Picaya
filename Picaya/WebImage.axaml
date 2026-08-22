@@ -3,21 +3,20 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="clr-namespace:Picaya.models"
-             xmlns:material="clr-namespace:Material.Styles.Controls;assembly=Material.Styles"
              xmlns:dialog="clr-namespace:DialogHostAvalonia;assembly=DialogHost.Avalonia"
              xmlns:icons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Picaya.WebImage"
              x:DataType="vm:WebImageViewModel">
 
-    <Design.DataContext>
-        <vm:WebImageViewModel IsLoading="False" ImageError="Oops, Some errors occured!" />
-    </Design.DataContext>
+    <d:DesignData>
+        <vm:WebImageViewModel />
+    </d:DesignData>
 
     <Grid>
         <Border Name="ImageWarp" CornerRadius="16" ClipToBounds="True" VerticalAlignment="Center"
                 HorizontalAlignment="Center">
-            <Image Name="ImageDisplay" />
+            <Image Name="ImageDisplay" Source="{Binding ImageSource}" />
         </Border>
 
         <dialog:DialogHost ZIndex="1" Background="Crimson">

@@ -2,7 +2,6 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Picaya;
 
-public class ViewModelBase:ObservableObject
+public class ViewModelBase : ObservableObject
 {
-    
 }
