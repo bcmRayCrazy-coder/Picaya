@@ -1,5 +1,6 @@
 using Avalonia.Controls;
-namespace Picaya;
+
+namespace Picaya.views;
 
 public partial class WebImage : UserControl
 {

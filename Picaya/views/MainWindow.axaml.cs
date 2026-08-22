@@ -4,7 +4,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
 using Picaya.models;
 
-namespace Picaya;
+namespace Picaya.views;
 
 public partial class MainWindow : Window
 {
@@ -13,14 +13,7 @@ public partial class MainWindow : Window
         InitializeComponent();
     }
 
-    private void OnQuickSaveClicked(object? sender, RoutedEventArgs e)
-    {
-        var source = MyWebImage.ImageDisplay.Source;
-        if (source is Bitmap bitmap)
-        {
-            Storage.QuickSave(bitmap);
-        }
-    }
+    
 
     public override void EndInit()
     {

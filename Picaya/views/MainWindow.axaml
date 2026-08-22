@@ -1,0 +1,18 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:Picaya.models"
+        xmlns:picaya="clr-namespace:Picaya"
+        xmlns:views="clr-namespace:Picaya.views"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Picaya.views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="Picaya">
+    <Grid>
+        <views:WebImage Name="MyWebImage" Margin="16" ZIndex="0" DataContext="{Binding WebImageModel}" />
+        <Panel ZIndex="1">
+            <views:BottomActionBar DataContext="{Binding .}" />
+        </Panel>
+    </Grid>
+</Window>
